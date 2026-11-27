@@ -11,7 +11,7 @@ export const projects:Project[] = [
     technologies: ['Databricks Apps', 'Databricks SQL', 'Unity Catalog', 'Node.js', 'Python', 'Bayesian modeling'],
     problem: 'A facility’s directory listing can say what services it offers, but the evidence may be incomplete or refer to a different campus. Atlas helps people compare nearby facilities and see which sources support each service claim.',
     built: [
-      'We built a search that takes a location and a plain-language description of the care needed. A Node.js backend maps the description to a supported service, then queries Databricks SQL for nearby facilities in the Virtue Foundation dataset.',
+      'We built a search that takes a location and a plain-language description of the care needed. A Node.js backend maps the description to a supported service, then queries a Databricks SQL pipeline that screened 10,088 facility records across India from the Virtue Foundation dataset.',
       'The ranking combines location and reviewed evidence. A Bayesian model estimates service availability where enough labeled examples exist. For other services, Atlas shows directory matches with their supporting sources.',
       'The results expose source links and flag conflicting location or service information. When a public phone number is available, users can call the facility to confirm whether it can provide the care they need.',
     ],

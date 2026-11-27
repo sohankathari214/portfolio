@@ -4,3 +4,4 @@ node_modules
 .env*
 # Private source résumé; publish only the redacted public copy.
 Kathari__Sohan_Resume*.pdf
+Kathari_Sohan_Resume.pdf
