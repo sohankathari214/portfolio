@@ -11,7 +11,6 @@ export function Footer() {
       <div className="footer-links">
         <a href={profile.linkedin}>LinkedIn</a>
         {profile.github && <a href={profile.github}>GitHub</a>}
-        {profile.resume && <a href={profile.resume}>Résumé</a>}
       </div>
     </footer>
   );

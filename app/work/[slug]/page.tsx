@@ -14,11 +14,13 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
   const {slug} = await params;
   const project = projects.find(project => project.slug === slug);
 
+  if (!project) notFound();
+  const images = ['/opengraph-image'];
   return {
-    title: project?.name,
-    description: project?.summary,
-    openGraph: {title: `${project?.name} | Sohan Kathari`, description: project?.summary},
-    twitter: {card: 'summary_large_image', title: project?.name, description: project?.summary},
+    title: project.name,
+    description: project.summary,
+    openGraph: {title: `${project.name} | Sohan Kathari`, description: project.summary, images},
+    twitter: {card: 'summary_large_image', title: project.name, description: project.summary, images},
   };
 }
 
@@ -27,11 +29,12 @@ export default async function CaseStudy({params}: {params: Promise<{slug: string
   const project = projects.find(project => project.slug === slug);
   if (!project) notFound();
 
+  const destination = ['allergyshield', 'glucopilot'].includes(slug) ? '/#more' : '/#work';
   const demoUrl = project.loomId && `https://www.loom.com/share/${project.loomId}`;
 
   return (
-    <main id="main" className="container case">
-      <Link className="back text-link" href="/#work">Back to work</Link>
+    <main id="main" tabIndex={-1} className="container case">
+      <Link className="back text-link" href={destination}>Back to work</Link>
       <header className="case-intro">
         <h1>{project.name}</h1>
         <p className="case-summary">{project.summary}</p>
@@ -77,7 +80,7 @@ export default async function CaseStudy({params}: {params: Promise<{slug: string
           <ProjectDemo loomId={project.loomId} name={project.name} poster={getDemoStill(project.slug)}/>
         </section>
       ) : <div className="case-media"><Visual project={project}/></div>}
-      <Link className="back text-link case-return" href="/#work">Back to work</Link>
+      <Link className="back text-link case-return" href={destination}>Back to work</Link>
     </main>
   );
 }

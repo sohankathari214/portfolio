@@ -9,45 +9,43 @@ const [featured, speakSmart, racing, ...otherWork] = projects;
 
 export default function Home() {
   return (
-    <main id="main" className="container">
+    <main id="main" tabIndex={-1} className="home">
       <section id="intro" className="intro" aria-labelledby="intro-title">
-        <div>
+        <Image className="skyline" src="/images/pittsburgh.webp" alt="" fill unoptimized fetchPriority="high" loading="eager"/>
+        <div className="hero-copy">
+          <p className="campus"><Pennant/> Carnegie Mellon University</p>
           <h1 id="intro-title">{profile.name}</h1>
-          <p className="role">
-            <Pennant/>
-            <span>Carnegie Mellon University<small>B.S. in Computer Science <span className="class-year">Class of 2029 · 4.0 GPA</span></small></span>
-          </p>
-          <p>I’m a computer science student at Carnegie Mellon and a driverless software developer with Carnegie Mellon Racing. I’ve shipped a speech-feedback platform and an iOS food-label scanner. I&apos;ve also won a state title and mentored 40+ students in speech and debate.</p>
-          <div className="intro-actions">
-            <a className="button" href="#work">Explore my work ↓</a>
-            <a className="text-link" href="#contact">Get in touch</a>
-          </div>
+          <p className="degree">B.S. in Computer Science <span>Class of 2029 · 4.0 GPA</span></p>
+          <p className="mission">I’m interested in AI and machine learning. I’m always happy to connect with people who are into tech and startups.</p>
+          {profile.resume && (
+            <a className="button" href={profile.resume} target="_blank" rel="noopener noreferrer">
+              See my resume&nbsp; <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
-        <article className="feature">
-          <div className="feature-label">Latest project · Nov 2026</div>
-          <h2><Link href="/work/atlas">Atlas ↗</Link></h2>
-          <div className="feature-award">{featured.metric} · 400+ participants</div>
-          <div className="feature-summary">Find nearby health facilities in India and check the evidence behind their services.</div>
+      </section>
+      <section id="work" aria-labelledby="atlas-heading">
+        <article className="spotlight container">
+          <div>
+            <div className="feature-label">Latest project · Nov 2026</div>
+            <h2 id="atlas-heading"><Link href="/work/atlas">Atlas</Link></h2>
+            <p className="feature-award">{featured.metric} · 400+ participants</p>
+            <p className="feature-summary">Our team screened 10,088 health facility records across India so people could check the evidence behind each hospital’s services.</p>
+            <Link className="text-link" href="/work/atlas">Read the case study ↗</Link>
+          </div>
           <figure className="feature-figure">
             <Link href="/work/atlas">
               <Image {...demoStills.atlas} alt={demoStills.atlas.alt}
                 sizes="(max-width: 780px) 90vw, 42vw" loading="eager" fetchPriority="high"/>
             </Link>
             <figcaption>
-              <Link href="/work/atlas">Read the case study</Link>
+              <span>Atlas · Facility search</span>
               {featured.loomId && <a href={`https://www.loom.com/share/${featured.loomId}`}>Watch demo ↗</a>}
             </figcaption>
           </figure>
         </article>
-      </section>
-
-      <section id="work" aria-labelledby="featured-title">
-        {profile.resume && (
-          <a className="resume-bar" href={profile.resume}>
-            See my resume <span aria-hidden="true">↗</span>
-          </a>
-        )}
-        <div className="selected">
+        <div className="paper">
+        <div className="selected container">
           <h2 id="featured-title">Selected work</h2>
           <div className="selected-grid">
             <article className="selected-project">
@@ -73,9 +71,10 @@ export default function Home() {
             </article>
           </div>
         </div>
+        </div>
       </section>
 
-      <section id="more" className="section-split" aria-labelledby="more-heading">
+      <section id="more" className="section-split container" aria-labelledby="more-heading">
         <h2 id="more-heading">More projects</h2>
         <div className="project-list">
           {otherWork.map(project => (
@@ -95,7 +94,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="awards" className="section-split" aria-labelledby="awards-heading">
+      <section id="awards" className="section-split container" aria-labelledby="awards-heading">
         <h2 id="awards-heading">Awards</h2>
         <ul className="honors">
           {awards.map(award => (
@@ -107,12 +106,16 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="about" className="section-split" aria-labelledby="about-heading">
+      <section id="about" className="biography" aria-labelledby="about-heading">
+        <div className="bio-grid container">
         <h2 id="about-heading">About</h2>
-        <div>
+        <div className="bio-story">
+          <p className="about-copy">I’m a computer science student at Carnegie Mellon and a driverless software developer with Carnegie Mellon Racing. I’ve shipped a speech-feedback platform and an iOS food-label scanner. I&apos;ve also won a state title and mentored 40+ students in speech and debate.</p>
           <p className="about-copy">Speech and debate taught me how much a specific piece of feedback can change the next practice round. I built <Link className="text-link" href="/work/speaksmart">SpeakSmart</Link> so speakers could practice on their own. It combines a transcript with selected video frames to give feedback on both words and delivery.</p>
           <p className="about-copy">I’m also interested in how software handles incomplete information. For <Link className="text-link" href="/work/atlas">Atlas</Link>, I helped build a Databricks SQL pipeline that screened 10,088 health facility records across India. We wanted people to see the evidence behind a hospital’s listing before deciding where to seek care.</p>
           <p className="about-copy">At Carnegie Mellon Racing, I work on a different kind of problem. I build map editors and use Bézier curves to help a driverless car move between turns without an abrupt change in direction.</p>
+        </div>
+        <div className="bio-tools">
           <p className="education">Carnegie Mellon University · B.S. in Computer Science · Expected May 2029</p>
           <h3 className="skills-title">Technical skills</h3>
           <dl className="skills">
@@ -121,7 +124,9 @@ export default function Home() {
             <div><dt>Machine learning</dt><dd>Multimodal LLM APIs, computer vision, Isolation Forest</dd></div>
           </dl>
         </div>
+        </div>
       </section>
+      <p className="credit container">Photograph · <a href="https://commons.wikimedia.org/wiki/File:Pittsburgh_dawn_city_pano_2015.jpg">Pittsburgh at dawn by Dllu</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and shaded</p>
     </main>
   );
 }
