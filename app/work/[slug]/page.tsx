@@ -3,6 +3,8 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {projects} from '@/lib/content';
 import {Visual} from '@/components/Visual';
+import {ProjectDemo} from '@/components/ProjectDemo';
+import {getDemoStill} from '@/lib/demo-stills';
 
 export function generateStaticParams() {
   return projects.map(project => ({slug: project.slug}));
@@ -20,57 +22,62 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
   };
 }
 
-export default async function Case({params}: {params: Promise<{slug: string}>}) {
+export default async function CaseStudy({params}: {params: Promise<{slug: string}>}) {
   const {slug} = await params;
   const project = projects.find(project => project.slug === slug);
   if (!project) notFound();
 
+  const demoUrl = project.loomId && `https://www.loom.com/share/${project.loomId}`;
+
   return (
     <main id="main" className="container case">
-      <Link className="back" href="/#work">← Selected work</Link>
-      <div className="case-intro">
-        <p className="eyebrow">ENGINEERING CASE STUDY</p>
+      <Link className="back text-link" href="/#work">Back to work</Link>
+      <header className="case-intro">
         <h1>{project.name}</h1>
-        <p className="summary">{project.summary}</p>
-        <div className="case-meta">
-          <span>{project.role}</span>
-          <span>{project.dates}</span>
-        </div>
-      </div>
-      {project.loomId ? (
-        <figure className="case-demo">
-          <iframe
-            src={`https://www.loom.com/embed/${project.loomId}`}
-            title={`${project.name} demo`}
-            loading="lazy"
-            allowFullScreen
-          />
-          <figcaption>
-            <a href={`https://www.loom.com/share/${project.loomId}`}>
-              Watch the {project.name} demo on Loom ↗
-            </a>
-          </figcaption>
-        </figure>
-      ) : <Visual project={project}/>}
-      <div className="case-body">
-        <aside>
-          <strong className="metric">{project.metric}</strong>
-          {project.links?.map(link => (
-            <p key={link.url}><a href={link.url}>{link.label} ↗</a></p>
-          ))}
-          <p className="eyebrow">TOOLS &amp; CONCEPTS</p>
-          {project.technologies.map(technology => <p key={technology}>{technology}</p>)}
-        </aside>
+        <p className="case-summary">{project.summary}</p>
+        <p className="case-meta">{project.role} · {project.dates}</p>
+      </header>
+
+      <div className="case-overview">
         <div>
+          <strong className="proof">{project.metric}</strong>
+          {project.contribution && <p>{project.contribution}</p>}
+        </div>
+        {(demoUrl || project.links?.length) ? (
+          <div className="case-actions">
+            {demoUrl && <a className="button" href="#demo">Watch demo</a>}
+            {project.links?.map(link => (
+              <a className="text-link" key={link.url} href={link.url}>{link.label}</a>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="case-body">
+        <div className="case-story">
           <section><h2>Problem</h2><p>{project.problem}</p></section>
           <section>
             <h2>Implementation</h2>
             {project.built.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </section>
           <section><h2>Result</h2><p>{project.result}</p></section>
-          <Link className="back" href="/#work">← Back to selected work</Link>
         </div>
+        <aside className="case-tools">
+          <h2>Tools &amp; concepts</h2>
+          <ul>{project.technologies.map(technology => <li key={technology}>{technology}</li>)}</ul>
+        </aside>
       </div>
+
+      {demoUrl && project.loomId ? (
+        <section id="demo" className="case-media" aria-labelledby="demo-title">
+          <div className="media-heading">
+            <h2 id="demo-title">Project demo</h2>
+            <a className="text-link" href={demoUrl}>Open in Loom</a>
+          </div>
+          <ProjectDemo loomId={project.loomId} name={project.name} poster={getDemoStill(project.slug)}/>
+        </section>
+      ) : <div className="case-media"><Visual project={project}/></div>}
+      <Link className="back text-link case-return" href="/#work">Back to work</Link>
     </main>
   );
 }

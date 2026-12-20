@@ -1,4 +1,4 @@
-export type Project = {slug:string; name:string; role:string; dates:string; summary:string; metric:string; technologies:string[]; problem:string; built:string[]; result:string; image?:{src:string;alt:string}; loomId?:string; links?:{label:string;url:string}[]};
+export type Project = {slug:string; name:string; role:string; dates:string; summary:string; metric:string; contribution?:string; technologies:string[]; problem:string; built:string[]; result:string; image?:{src:string;alt:string}; loomId?:string; links?:{label:string;url:string}[]};
 export const profile = {name:'Sohan Kathari',email:'skathari@andrew.cmu.edu',linkedin:'https://www.linkedin.com/in/sohankathari/',github:undefined as string|undefined,resume:'/resume.pdf' as string|undefined};
 export const projects:Project[] = [
   {
@@ -8,12 +8,13 @@ export const projects:Project[] = [
     dates: 'Nov 2026',
     summary: 'Built a tool that ranks nearby health facilities in India and shows the evidence behind each facility’s service claims.',
     metric: '1st place · Databricks Datathon',
+    contribution: 'I co-built the Databricks SQL pipeline that screened 10,088 facility records across India.',
     technologies: ['Databricks Apps', 'Databricks SQL', 'Unity Catalog', 'Node.js', 'Python', 'Bayesian modeling'],
     problem: 'A facility’s directory listing can say what services it offers, but the evidence may be incomplete or refer to a different campus. Atlas helps people compare nearby facilities and see which sources support each service claim.',
     built: [
-      'We built a search that takes a location and a plain-language description of the care needed. A Node.js backend maps the description to a supported service, then queries a Databricks SQL pipeline that screened 10,088 facility records across India from the Virtue Foundation dataset.',
+      'We built a search that takes a location and a plain-language description of the care needed. A Node.js backend maps the description to a supported service, then queries a Databricks SQL pipeline built on the Virtue Foundation dataset.',
       'The ranking combines location and reviewed evidence. A Bayesian model estimates service availability where enough labeled examples exist. For other services, Atlas shows directory matches with their supporting sources.',
-      'The results expose source links and flag conflicting location or service information. When a public phone number is available, users can call the facility to confirm whether it can provide the care they need.',
+      'The results expose source links and flag conflicting location or service information. For example, we used service descriptions to exclude a hospital that lacked on-site MRI. When a public phone number is available, users can call the facility to confirm whether it can provide the care they need.',
     ],
     result: 'Atlas won first place at the Databricks Datathon, which drew more than 400 participants.',
     loomId: 'ee6453d4a72a477dbaead3932d1c3b3b',
