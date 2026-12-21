@@ -1,5 +1,5 @@
 export type Project = {slug:string; name:string; role:string; dates:string; summary:string; metric:string; contribution?:string; technologies:string[]; problem:string; built:string[]; result:string; image?:{src:string;alt:string}; loomId?:string; links?:{label:string;url:string}[]};
-export const profile = {name:'Sohan Kathari',email:'skathari@andrew.cmu.edu',linkedin:'https://www.linkedin.com/in/sohankathari/',github:undefined as string|undefined,resume:'/resume.pdf' as string|undefined};
+export const profile = {name:'Sohan Kathari',email:'skathari@andrew.cmu.edu',linkedin:'https://www.linkedin.com/in/sohankathari/',github:undefined as string|undefined};
 export const projects:Project[] = [
   {
     slug: 'atlas',

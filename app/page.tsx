@@ -17,11 +17,6 @@ export default function Home() {
           <h1 id="intro-title">{profile.name}</h1>
           <p className="degree">B.S. in Computer Science <span>Class of 2029 · 4.0 GPA</span></p>
           <p className="mission">I’m interested in AI and machine learning. I’m always happy to connect with people who are into tech and startups.</p>
-          {profile.resume && (
-            <a className="button" href={profile.resume} target="_blank" rel="noopener noreferrer">
-              See my resume&nbsp; <span aria-hidden="true">↗</span>
-            </a>
-          )}
         </div>
       </section>
       <section id="work" aria-labelledby="atlas-heading">
